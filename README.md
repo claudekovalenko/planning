@@ -17,7 +17,8 @@ five-year plan:
   star marks a big one, and two stars one of the biggest. The marriage card
   carries a "Ready for marriage" checklist: strength gain, the car, sufficient
   income, free from lust, clear on my call, clear on my church home.
-- **50 years:** where it is all heading, then each area by 2031, 2036, 2046,
+- **50 years:** where it is all heading (including grown kids who choose to live
+  nearby), then each area by 2031, 2036, 2046,
   2066 and 2076, with ages.
 - **2027:** the dated goals for this year, grouped by area under that area's
   2027 milestone. Each goal is a bar across Jan–Dec from its start date to its

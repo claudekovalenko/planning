@@ -1,5 +1,5 @@
 // Network first, so a new version shows up on the next open; cache for offline.
-const CACHE = 'planning-v23';
+const CACHE = 'planning-v24';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

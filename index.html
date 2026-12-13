@@ -365,7 +365,7 @@
     preaching: { 2066: 'Preachers and teachers I trained, now teaching others', 2076: 'Still opening the Word for whoever will listen' },
     ministry: { 2066: 'Disciples of my disciples\u2019 disciples, on campuses and in the nations', 2076: 'A legacy of faithful people, many I will only meet in eternity' },
     god: { 2066: 'Seasoned in prayer; known as someone who walks with God', 2076: 'Finishing well: \u201cWell done, good and faithful servant\u201d' },
-    marriage: { 2066: 'Decades of a good marriage; grandchildren who know the Lord', 2076: 'A family line that follows Jesus for generations' },
+    marriage: { 2066: 'Decades of a good marriage; our grown children living nearby by choice, and grandchildren who know the Lord', 2076: 'A family line that follows Jesus for generations, still close' },
     health: { 2066: 'Active and able, serving with energy in my seventies', 2076: 'Still moving and serving, as long as God gives breath' },
     provision: { 2066: 'Free and generous: resources given to the work', 2076: 'An inheritance for my children\u2019s children (Prov 13:22)' }
   };
@@ -394,6 +394,9 @@
       .map(function (t) { return { id: uid(), text: t, done: false }; });
   }
 
+  // A home so good the kids choose to stay close once they're grown.
+  var NEARBY = 'Our grown kids living nearby, because they want to';
+
   // The big things on the line. Dates are guesses to be moved.
   function milestonesDraft() {
     return [
@@ -416,6 +419,7 @@
       ['Oldest child launches', '2047-09', 'marriage', true],
       ['All the children launched', '2058-09', 'marriage', true],
       ['Grandchildren who know the Lord', '2060-01', 'marriage', true],
+      [NEARBY, '2060-06', 'marriage', true],
       ['Preachers I trained, teaching others', '2056-01', 'preaching', false],
       ['Disciples of my disciples\u2019 disciples, in the nations', '2061-01', 'ministry', false],
       ['An elder and father in the faith to my church', '2066-01', 'church', true],
@@ -443,7 +447,7 @@
   function draft() {
     function g(area, title, start, due) { return { id: uid(), area: area, title: title, start: start, due: due, done: false }; }
     return {
-      v: 11, isDraft: true, trajectory: TRAJECTORY, marriagePrep: marriagePrepDraft(), churchLook: churchLookDraft(), churchNote: CHURCH_NOTE, marriageNote: MARRIAGE_NOTE, view: 'five', direction: DIRECTION, milestones: milestonesDraft(),
+      v: 12, isDraft: true, trajectory: TRAJECTORY, marriagePrep: marriagePrepDraft(), churchLook: churchLookDraft(), churchNote: CHURCH_NOTE, marriageNote: MARRIAGE_NOTE, view: 'five', direction: DIRECTION, milestones: milestonesDraft(),
       areas: [
         JSON.parse(JSON.stringify(CHURCH)),
         JSON.parse(JSON.stringify(THEOLOGY)),
@@ -478,7 +482,7 @@
 
   var state;
   try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!state || !Array.isArray(state.areas) || (state.isDraft && state.v !== 11)) state = draft();
+  if (!state || !Array.isArray(state.areas) || (state.isDraft && state.v !== 12)) state = draft();
   if (state.isDraft && !state.longDirection) addLong(state);
   // A plan already edited under v1: add preaching ahead of disciple-making, keep everything written.
   if (state.v === 1) {
@@ -585,6 +589,18 @@
     if (state.direction === OLD_DIRECTION_10) state.direction = DIRECTION;
     if (state.longDirection === OLD_LONG_DIRECTION_10) state.longDirection = LONG_DIRECTION;
     state.v = 11;
+  }
+  // v11 -> v12: grown kids who choose to live nearby.
+  if (state.v === 11) {
+    var mk = state.areas.find(function (a) { return a.id === 'marriage'; });
+    if (mk) {
+      if (!mk.years[2066] || mk.years[2066] === 'Decades of a good marriage; grandchildren who know the Lord') mk.years[2066] = LONG2.marriage[2066];
+      if (!mk.years[2076] || mk.years[2076] === 'A family line that follows Jesus for generations') mk.years[2076] = LONG2.marriage[2076];
+    }
+    state.milestones = state.milestones || [];
+    if (!state.milestones.some(function (m) { return m.title === NEARBY; }))
+      state.milestones.push({ id: uid(), title: NEARBY, date: '2060-06', area: 'marriage', big: true, key: false, done: false });
+    state.v = 12;
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   state.goals = state.goals || [];
@@ -996,7 +1012,7 @@
       }
       case 'blank':
         if (!confirm('Clear the draft and start blank?')) return;
-        state = { v: 11, isDraft: false, trajectory: '', churchLook: [], churchNote: '', marriageNote: '', marriagePrep: [], longDirection: '', now: [], milestones: [], born: state.born || null, view: state.view, direction: '', areas: [{ id: uid(), name: '', years: {} }], goals: [] };
+        state = { v: 12, isDraft: false, trajectory: '', churchLook: [], churchNote: '', marriageNote: '', marriagePrep: [], longDirection: '', now: [], milestones: [], born: state.born || null, view: state.view, direction: '', areas: [{ id: uid(), name: '', years: {} }], goals: [] };
         break;
       default: return;
     }
